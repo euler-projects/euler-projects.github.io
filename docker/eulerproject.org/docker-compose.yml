@@ -19,7 +19,13 @@ services:
 
   app-uc:
     restart: always
-    image: eulerproject/user-center:1.0.0
+    image: ${APP_UC_IMAGE:-eulerproject/user-center:latest}
+    build:
+      context: ${EULER_SERVICE_AUTH_DIR:-../../../euler-service-auth}
+      dockerfile: Dockerfile
+      args:
+        MAVEN_PROFILES: ${MAVEN_PROFILES:-}
+        NPM_REGISTRY: ${NPM_REGISTRY:-}
     volumes:
       - ./volumes/app-uc/config:/app/config:ro
       - /data/docker/volumes/eulerproject.org/app-uc/.env:/app/.env:ro

@@ -30,9 +30,19 @@ euler:
     login-method:
       password:
         password: {}
+      otp:
+        email:
+          identity-type: email
       oauth2:
         google:
           identity-type: google
+    web:
+      endpoint:
+        user:
+          login-page-methods:
+            - password
+            - email
+            - google
     authentication:
       app-attest:
         enabled: true
@@ -51,3 +61,7 @@ euler:
               status: ACTIVE
               iat: '2026-01-01T00:00:00Z'
               key-file: 'file:///app/oauth2/jwk.pem'
+
+otp:
+  email:
+    provider: ${OTP_EMAIL_PROVIDER:resend}
