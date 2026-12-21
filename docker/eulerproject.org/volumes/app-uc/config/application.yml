@@ -61,6 +61,7 @@ euler:
     oauth2:
       authorizationserver:
         jwk:
+          storage: jdbc
           keys:
             euler-00:
               kid: 'euler-00'
