@@ -16,25 +16,24 @@ euler:
   application:
     runtime-path: /var/lib/${spring.application.name}
     temp-path: /var/tmp/${spring.application.name}
-  setting:
-    storage: jdbc
   security:
-    crypto:
-      storage: jdbc
+    kms:
       master-keys:
         euler-master-00:
           kid: euler-master-00
           primary: true
           key-file: '/app/crypto/master.key'
-      keys:
-        dev:
-          kid: euler-00
-          alg: A256GCM
-          key-file: '/app/jpa/encryption.key'
+    crypto:
       encryption:
         enabled: true
         alg: A256GCM
         kid: euler-00
+      jwk:
+        keys:
+          dev:
+            kid: euler-00
+            alg: A256GCM
+            key-file: '/app/jpa/encryption.key'
     login-method:
       password:
         password: {}
@@ -61,7 +60,6 @@ euler:
     oauth2:
       authorizationserver:
         jwk:
-          storage: jdbc
           keys:
             euler-00:
               kid: 'euler-00'
